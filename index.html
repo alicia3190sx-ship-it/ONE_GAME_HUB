@@ -1,275 +1,181 @@
 
-
 <!DOCTYPE html>
-
 <html lang="ja">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GAME HUB">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./5DBC7775-33FE-4342-B235-6297EDB815CD.png">
-
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
-<meta name="theme-color" content="#111111">
-
-<meta name="apple-mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-title" content="ONE GAME HUB">
-
 <title>ONE GAME HUB</title>
-
 <style>
-
 *{box-sizing:border-box}
-
-body{margin:0;background:#111;color:white;font-family:-apple-system,sans-serif;padding:25px 16px}
-
-header{padding:15px 0 25px}
-
-h1{font-size:27px;margin:0;font-weight:900}
-
-h1 span{color:#ff3038}
-
-header p{font-size:10px;color:#888;letter-spacing:2px}
-
-input,select{width:100%;padding:14px;background:#202020;color:white;border:1px solid #444;border-radius:12px;font-size:15px;margin:5px 0}
-
-nav{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
-
-button{background:#292929;color:white;border:1px solid #444;border-radius:20px;padding:10px 14px;white-space:nowrap}
-
-button.active{background:#e92c38;border-color:#e92c38}
-
-h2{font-size:17px;margin-top:22px}
-
-#games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-
-.game{background:#202020;border:1px solid #333;border-radius:14px;padding:13px;min-width:0}
-
-.emoji{font-size:34px;padding:12px 0}
-
-.game h3{font-size:14px}
-
-.game p{font-size:11px;color:#aaa;line-height:1.5}
-
-.age{display:inline-block;background:#452024;color:#ff9a9f;padding:5px 8px;border-radius:6px;font-size:10px}
-
-.game a{color:#ff626a;font-size:12px;text-decoration:none}
-
-footer{text-align:center;color:#777;font-size:10px;padding:30px 0}
-
+body{margin:0;background:#111;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:32px 20px 12px}
+h1{font-size:34px;margin:8px 0;font-weight:900;letter-spacing:-1px}
+h1 span{color:#ed4141}
+.sub{color:#888;letter-spacing:3px;font-size:11px}
+main{padding:16px 20px 90px}
+input,select{width:100%;padding:17px;background:#202020;color:#fff;border:1px solid #444;border-radius:18px;font-size:16px;margin:10px 0}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:8px 0 20px}
+.chip{white-space:nowrap;border:1px solid #444;background:#252525;color:#fff;border-radius:30px;padding:13px 19px;font-size:14px}
+.chip.active{background:#df3e40;border-color:#df3e40}
+h2{font-size:21px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#202020;border:1px solid #383838;border-radius:20px;padding:16px;min-width:0}
+.art{height:100px;display:grid;place-items:center;font-size:52px;background:#292929;border-radius:14px;margin-bottom:13px}
+.card h3{font-size:17px;margin:8px 0}
+.meta{font-size:12px;color:#aaa;line-height:1.8}
+.tag{display:inline-block;background:#343434;border-radius:8px;padding:4px 7px;margin:5px 3px 0 0;font-size:11px}
+.actions{display:flex;gap:7px;margin-top:12px}
+button{cursor:pointer}
+.small{flex:1;padding:10px 5px;border:0;border-radius:10px;background:#383838;color:#fff;font-size:12px}
+.favorite{background:#52282a}
+.detail{display:none;position:fixed;inset:0;background:#111;z-index:5;overflow:auto;padding:25px 20px}
+.detail .close{float:right;background:#333;color:#fff;border:0;border-radius:10px;padding:10px 15px}
+.detail-art{font-size:90px;text-align:center;padding:45px;background:#222;border-radius:20px;margin-top:35px}
+.store{display:block;text-align:center;text-decoration:none;color:#fff;background:#df3e40;border-radius:13px;padding:15px;margin-top:12px}
+.empty{color:#888;text-align:center;padding:35px;grid-column:1/-1}
+footer{text-align:center;color:#777;font-size:11px;padding:30px}
 </style>
-
 </head>
-
 <body>
-
 <header>
-
 <h1>ONE <span>GAME</span> HUB</h1>
-
-<p>YOUR PERSONAL GAME LIBRARY</p>
-
+<div class="sub">YOUR PERSONAL GAME LIBRARY</div>
 </header>
+<main>
+<input id="search" placeholder="ゲームを検索..." autocomplete="off">
 
-<input id="search" type="search" placeholder="ゲームを検索...">
-
-<nav id="filters">
-
-<button class="active" data-filter="all">すべて</button>
-
-<button data-filter="RPG">RPG</button>
-
-<button data-filter="アクション">アクション</button>
-
-<button data-filter="レース">レース</button>
-
-<button data-filter="カジュアル">カジュアル</button>
-
-<button data-filter="favorites">♥ お気に入り</button>
-
-</nav>
+<div class="filters" id="genres">
+<button class="chip active" data-value="すべて">すべて</button>
+<button class="chip" data-value="RPG">RPG</button>
+<button class="chip" data-value="アクション">アクション</button>
+<button class="chip" data-value="レース">レース</button>
+<button class="chip" data-value="カジュアル">カジュアル</button>
+<button class="chip" data-value="サンドボックス">サンドボックス</button>
+</div>
 
 <h2>対象年齢</h2>
-
 <select id="age">
-
-<option value="all">すべての年齢</option>
-
-<option value="0">全年齢</option>
-
-<option value="7">7歳以上</option>
-
-<option value="12">12歳以上</option>
-
-<option value="16">16歳以上</option>
-
-<option value="18">18歳以上</option>
-
-<option value="unknown">未確認</option>
-
+<option value="すべて">すべての年齢</option>
+<option value="全年齢">全年齢</option>
+<option value="12+">12歳以上</option>
+<option value="16+">16歳以上</option>
+<option value="18+">18歳以上</option>
 </select>
 
 <h2>対応機種</h2>
-
 <select id="platform">
-
-<option value="all">すべて</option>
-
-<option value="iPhone">iPhone</option>
-
+<option value="すべて">すべて</option>
+<option value="iPhone">iPhone / iOS</option>
 <option value="Android">Android</option>
-
 <option value="PC">PC</option>
-
-<option value="Browser">ブラウザ</option>
-
 </select>
 
-<h2>ゲーム一覧</h2>
+<h2 id="listTitle">ゲーム一覧</h2>
+<div class="grid" id="games"></div>
 
-<main id="games"></main>
+<h2>お気に入り</h2>
+<div class="grid" id="favorites"></div>
 
-<footer>ONE GAME HUB · PERSONAL EDITION</footer>
+<footer>ONE GAME HUB · UNOFFICIAL GAME CATALOG</footer>
+</main>
+
+<section class="detail" id="detail">
+<button class="close" onclick="closeDetail()">閉じる ✕</button>
+<div id="detailContent"></div>
+</section>
 
 <script>
-
-const catalog=[
-
-{name:"Minecraft",genre:"RPG",age:"unknown",platforms:["iPhone","Android","PC"],icon:"⛏️",url:"https://www.minecraft.net/"},
-
-{name:"Roblox",genre:"カジュアル",age:"unknown",platforms:["iPhone","Android","PC"],icon:"🎮",url:"https://www.roblox.com/"},
-
-{name:"Stardew Valley",genre:"RPG",age:"unknown",platforms:["iPhone","Android","PC"],icon:"🌱",url:"https://www.stardewvalley.net/"},
-
-{name:"Among Us",genre:"カジュアル",age:"unknown",platforms:["iPhone","Android","PC"],icon:"🚀",url:"https://www.innersloth.com/games/among-us/"},
-
-{name:"Trackmania",genre:"レース",age:"unknown",platforms:["PC"],icon:"🏎️",url:"https://www.trackmania.com/"},
-
-{name:"Fortnite",genre:"アクション",age:"unknown",platforms:["iPhone","PC"],icon:"⚡",url:"https://www.fortnite.com/"}
-
+const data=[
+{id:1,name:"Minecraft",genre:"サンドボックス",age:"全年齢",platform:["iPhone","Android","PC"],icon:"⛏️",desc:"自由に世界を作り、冒険できるサンドボックスゲーム。"},
+{id:2,name:"Roblox",genre:"カジュアル",age:"全年齢",platform:["iPhone","Android","PC"],icon:"🎮",desc:"世界中のユーザーが作った多彩なゲームを楽しめる。"},
+{id:3,name:"原神",genre:"RPG",age:"12+",platform:["iPhone","Android","PC"],icon:"⚔️",desc:"広大な世界を冒険するオープンワールドRPG。"},
+{id:4,name:"崩壊：スターレイル",genre:"RPG",age:"12+",platform:["iPhone","Android","PC"],icon:"🚄",desc:"宇宙を旅するスペースファンタジーRPG。"},
+{id:5,name:"Fortnite",genre:"アクション",age:"12+",platform:["iPhone","Android","PC"],icon:"🔫",desc:"バトルロイヤルやクリエイティブを楽しめるゲーム。"},
+{id:6,name:"Among Us",genre:"カジュアル",age:"全年齢",platform:["iPhone","Android","PC"],icon:"🚀",desc:"仲間と協力しながら裏切り者を見つけるゲーム。"},
+{id:7,name:"Stardew Valley",genre:"RPG",age:"全年齢",platform:["iPhone","Android","PC"],icon:"🌱",desc:"農場を作りながらのんびり生活するゲーム。"},
+{id:8,name:"原始人ラン",genre:"アクション",age:"全年齢",platform:["iPhone","Android"],icon:"🏃",desc:"気軽に楽しめるランニングアクション。"},
+{id:9,name:"Asphalt Legends",genre:"レース",age:"全年齢",platform:["iPhone","Android","PC"],icon:"🏎️",desc:"スピード感のあるアーケードレースゲーム。"},
+{id:10,name:"Genshin Impact",genre:"RPG",age:"12+",platform:["iPhone","Android","PC"],icon:"🌌",desc:"Explore a vast fantasy world."},
+{id:11,name:"Terraria",genre:"サンドボックス",age:"12+",platform:["iPhone","Android","PC"],icon:"🪓",desc:"探索・建築・戦闘が楽しめる2Dサンドボックス。"},
+{id:12,name:"Subway Surfers",genre:"アクション",age:"全年齢",platform:["iPhone","Android"],icon:"🚇",desc:"障害物を避けながら走るランゲーム。"}
 ];
 
+let genre="すべて";
 let favorites=JSON.parse(localStorage.getItem("ogh-favorites")||"[]");
 
-let genre="all";
+const $=id=>document.getElementById(id);
 
-const search=document.getElementById("search");
-
-const age=document.getElementById("age");
-
-const platform=document.getElementById("platform");
-
-const games=document.getElementById("games");
+function storeLink(name,platform){
+const q=encodeURIComponent(name);
+if(platform==="iPhone")return "https://apps.apple.com/jp/search?term="+q;
+if(platform==="Android")return "https://play.google.com/store/search?q="+q+"&c=apps";
+return "https://store.steampowered.com/search/?term="+q;
+}
 
 function render(){
+const q=$("search").value.toLowerCase();
+const age=$("age").value;
+const platform=$("platform").value;
+const filtered=data.filter(g=>
+(g.name.toLowerCase().includes(q)||g.genre.toLowerCase().includes(q))&&
+(genre==="すべて"||g.genre===genre)&&
+(age==="すべて"||g.age===age)&&
+(platform==="すべて"||g.platform.includes(platform))
+);
+$("games").innerHTML=filtered.map(g=>card(g)).join("")||'<div class="empty">ゲームが見つかりませんでした</div>';
+$("favorites").innerHTML=data.filter(g=>favorites.includes(g.id)).map(g=>card(g)).join("")||'<div class="empty">お気に入りはまだありません</div>';
+}
 
-const q=search.value.toLowerCase();
+function card(g){
+return `<article class="card">
+<div class="art">${g.icon}</div>
+<h3>${g.name}</h3>
+<div class="meta">${g.genre} · ${g.age}</div>
+${g.platform.map(p=>`<span class="tag">${p}</span>`).join("")}
+<div class="actions">
+<button class="small" onclick="openDetail(${g.id})">詳細</button>
+<button class="small favorite" onclick="toggleFavorite(${g.id})">${favorites.includes(g.id)?"♥":"♡"}</button>
+</div></article>`;
+}
 
-const results=catalog.filter(g=>{
-
-const text=g.name.toLowerCase().includes(q);
-
-const category=genre==="all"||(genre==="favorites"?favorites.includes(g.name):g.genre===genre);
-
-const ageMatch=age.value==="all"||g.age===age.value;
-
-const platformMatch=platform.value==="all"||g.platforms.includes(platform.value);
-
-return text&&category&&ageMatch&&platformMatch;
-
-});
-
-games.replaceChildren();
-
-if(!results.length){games.textContent="該当するゲームがありません。";return;}
-
-results.forEach(g=>{
-
-const card=document.createElement("article");
-
-card.className="game";
-
-const icon=document.createElement("div");
-
-icon.className="emoji";icon.textContent=g.icon;
-
-const title=document.createElement("h3");title.textContent=g.name;
-
-const type=document.createElement("p");type.textContent="ジャンル："+g.genre;
-
-const ageTag=document.createElement("span");
-
-ageTag.className="age";
-
-ageTag.textContent=g.age==="unknown"?"対象年齢未確認":g.age==="0"?"全年齢":g.age+"歳以上";
-
-const devices=document.createElement("p");
-
-devices.textContent="対応機種："+g.platforms.join(" / ");
-
-const fav=document.createElement("button");
-
-fav.textContent=favorites.includes(g.name)?"♥":"♡";
-
-fav.onclick=()=>{
-
-favorites=favorites.includes(g.name)?favorites.filter(x=>x!==g.name):[...favorites,g.name];
-
+function toggleFavorite(id){
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
 localStorage.setItem("ogh-favorites",JSON.stringify(favorites));
-
 render();
-
-};
-
-const link=document.createElement("a");
-
-link.href=g.url;link.target="_blank";link.rel="noopener noreferrer";
-
-link.textContent="公式サイト ↗";
-
-card.append(icon,title,type,ageTag,devices,fav,link);
-
-games.append(card);
-
-});
-
 }
 
-document.getElementById("filters").onclick=e=>{
-
-const b=e.target.closest("button[data-filter]");
-
-if(!b)return;
-
-genre=b.dataset.filter;
-
-document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));
-
-render();
-
-};
-
-search.oninput=render;
-
-age.onchange=render;
-
-platform.onchange=render;
-
-render();
-
-</script>
-
-<script>if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.error(error));
-  });
+function openDetail(id){
+const g=data.find(x=>x.id===id);
+$("detailContent").innerHTML=`
+<div class="detail-art">${g.icon}</div>
+<h1>${g.name}</h1>
+<p>${g.desc}</p>
+<p>ジャンル：${g.genre}</p>
+<p>対象年齢：${g.age}</p>
+<p>対応機種：${g.platform.join(" / ")}</p>
+${g.platform.map(p=>`<a class="store" href="${storeLink(g.name,p)}" target="_blank" rel="noopener"> ${p} の公式ストアで探す ↗</a>`).join("")}
+`;
+$("detail").style.display="block";
 }
+
+function closeDetail(){$("detail").style.display="none"}
+
+$("search").addEventListener("input",render);
+$("age").addEventListener("change",render);
+$("platform").addEventListener("change",render);
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+genre=b.dataset.value;
+render();
+}));
+
+render();
 </script>
 </body>
-
 </html>
